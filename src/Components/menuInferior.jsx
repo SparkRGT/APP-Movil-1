@@ -39,6 +39,9 @@ export default function MenuInferior({ pantallaActual, setPantallaActual, cantid
             <Pressable style={styles.opcion} onPress={() => setPantallaActual('notificaciones')}>
                 <Text style={pantallaActual === 'notificaciones' ? styles.activo : styles.texto}>Avisos</Text>
             </Pressable>
+            <Pressable style={styles.opcion} onPress={() => setPantallaActual('solicitudes')}>
+                <Text style={pantallaActual === 'solicitudes' ? styles.activo : styles.texto}>Solicitudes</Text>
+            </Pressable>
         </View>
     )
 }
@@ -65,11 +68,13 @@ const styles = StyleSheet.create({
     activo: {
         color: '#007bff',
         fontWeight: 'bold',
-        fontSize: 14
+        fontSize: 11,
+        textAlign: 'center'
     },
     texto: {
         color: '#666',
         fontWeight: 'bold',
-        fontSize: 14,
+        fontSize: 11,
+        textAlign: 'center'
     }
 })

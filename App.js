@@ -8,6 +8,7 @@ import CarritoScreen from './src/Screen/carritoScreen';
 import Sensores from './src/Components/sensores';
 import MenuInferior from './src/Components/menuInferior';
 import NotificacionesPush from './src/Screen/NotificacionesPush';
+import SolicitudesScreen from './src/Screen/SolicitudesScreen';
 
 export default function App() {
   const [sesionIniciada, setSesionIniciada] = useState(false);
@@ -47,6 +48,7 @@ export default function App() {
             <View style={[styles.contenido, pantallaActual !== 'notificaciones' && styles.oculta]}>
               <NotificacionesPush />
             </View>
+            {pantallaActual === 'solicitudes' && <SolicitudesScreen />}
             <MenuInferior pantallaActual={pantallaActual} setPantallaActual={setPantallaActual} cantidadCarrito={carrito.reduce((total, item) => total + item.cantidad, 0)} />
           </>
         )}
