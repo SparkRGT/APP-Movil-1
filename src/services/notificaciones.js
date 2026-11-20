@@ -86,6 +86,6 @@ export async function notificarSolicitudRegistrada(id) {
       sound: 'default',
       data: { pantalla: 'solicitudes', tipo: 'solicitud_creada', ...(id != null ? { id } : {}) },
     },
-    trigger: null, // null = mostrar de inmediato; requerido por expo-notifications 57.
+    trigger: null, // null = mostrar de inmediato.
   });
 }

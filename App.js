@@ -9,6 +9,7 @@ import Sensores from './src/Components/sensores';
 import MenuInferior from './src/Components/menuInferior';
 import NotificacionesPush from './src/Screen/NotificacionesPush';
 import SolicitudesScreen from './src/Screen/SolicitudesScreen';
+import { SolicitudesProvider } from './src/Context/SolicitudesContext';
 
 export default function App() {
   const [sesionIniciada, setSesionIniciada] = useState(false);
@@ -32,28 +33,30 @@ export default function App() {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar style="dark" />
-      <KeyboardAvoidingView style={styles.contenido} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        {!sesionIniciada ? <LoginScreen onLogin={() => setSesionIniciada(true)} /> : (
-          <>
-            <View style={[styles.contenido, pantallaActual !== 'inicio' && styles.oculta]}>
-              <InicioScreen titulo="Nuevo perfil" subtitulo="Ingrese sus datos" />
-            </View>
-            {pantallaActual === 'catalogo' && <CatalogoScreen titulo="Catálogo" subtitulo="Selecciona tus productos" carrito={carrito} onAgregar={agregarProducto} />}
-            {pantallaActual === 'carrito' && <CarritoScreen titulo="Mi carrito" subtitulo="Revisa tus productos" carrito={carrito} onCambiarCantidad={cambiarCantidad} />}
-            <View style={[styles.contenido, pantallaActual !== 'sensores' && styles.oculta]}>
-              <Sensores activo={pantallaActual === 'sensores'} />
-            </View>
-            <View style={[styles.contenido, pantallaActual !== 'notificaciones' && styles.oculta]}>
-              <NotificacionesPush />
-            </View>
-            {pantallaActual === 'solicitudes' && <SolicitudesScreen />}
-            <MenuInferior pantallaActual={pantallaActual} setPantallaActual={setPantallaActual} cantidadCarrito={carrito.reduce((total, item) => total + item.cantidad, 0)} />
-          </>
-        )}
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+    <SolicitudesProvider>
+      <SafeAreaView style={styles.container}>
+        <StatusBar style="dark" />
+        <KeyboardAvoidingView style={styles.contenido} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+          {!sesionIniciada ? <LoginScreen onLogin={() => setSesionIniciada(true)} /> : (
+            <>
+              <View style={[styles.contenido, pantallaActual !== 'inicio' && styles.oculta]}>
+                <InicioScreen titulo="Nuevo perfil" subtitulo="Ingrese sus datos" />
+              </View>
+              {pantallaActual === 'catalogo' && <CatalogoScreen titulo="Catálogo" subtitulo="Selecciona tus productos" carrito={carrito} onAgregar={agregarProducto} />}
+              {pantallaActual === 'carrito' && <CarritoScreen titulo="Mi carrito" subtitulo="Revisa tus productos" carrito={carrito} onCambiarCantidad={cambiarCantidad} />}
+              <View style={[styles.contenido, pantallaActual !== 'sensores' && styles.oculta]}>
+                <Sensores activo={pantallaActual === 'sensores'} />
+              </View>
+              <View style={[styles.contenido, pantallaActual !== 'notificaciones' && styles.oculta]}>
+                <NotificacionesPush />
+              </View>
+              {pantallaActual === 'solicitudes' && <SolicitudesScreen />}
+              <MenuInferior pantallaActual={pantallaActual} setPantallaActual={setPantallaActual} cantidadCarrito={carrito.reduce((total, item) => total + item.cantidad, 0)} />
+            </>
+          )}
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    </SolicitudesProvider>
   );
 }
 
